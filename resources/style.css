@@ -1,0 +1,13 @@
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: #f8f9fa;
+    color: #212529;
+}
+
+.card {
+    transition: transform 0.2s ease;
+}
+
+.book-card .card:hover {
+    transform: translateY(-3px);
+}
