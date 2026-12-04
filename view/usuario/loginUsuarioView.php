@@ -6,6 +6,12 @@
                 <div class="card-body p-4">
                     <h2 class="h4 fw-bold text-center mb-3">Iniciar Sesión</h2>
 
+                    <?php if (isset($_GET['registered'])) { ?>
+                        <div class="alert alert-success">
+                            Cuenta registrada correctamente. Ya puedes iniciar sesión.
+                        </div>
+                    <?php } ?>
+
                     <?php if (!empty($errors)) { ?>
                         <div class="alert alert-danger">
                             <?php foreach ($errors as $error) { ?>
@@ -25,6 +31,7 @@
                         </div>
                         <div class="d-grid gap-2">
                             <button type="submit" class="btn btn-primary">Entrar</button>
+                            <a href="<?= $base ?>/user/register" class="btn btn-outline-primary">Registrar nuevo usuario</a>
                             <a href="<?= $base ?>/" class="btn btn-outline-secondary">Cancelar</a>
                         </div>
                     </form>

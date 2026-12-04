@@ -14,26 +14,34 @@
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" href="<?= $base ?>/libros/main">
-                        <i class="fa-solid fa-book me-1"></i> Catálogo de Libros
+                        <i class="fa-solid fa-book me-1"></i> Libros
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="<?= $base ?>/#contacto">
-                        <i class="fa-solid fa-envelope me-1"></i> Contacto
+                    <a class="nav-link" href="<?= $base ?>/autores/main">
+                        <i class="fa-solid fa-feather me-1"></i> Autores
                     </a>
                 </li>
-                <?php if (isset($_SESSION["login"]) && $_SESSION["login"] === 1) { ?>
-                    <li class="nav-item">
-                        <a class="nav-link text-warning" href="<?= $base ?>/prestamos/main">
-                            <i class="fa-solid fa-clipboard-list me-1"></i> Préstamos
-                        </a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link text-warning" href="<?= $base ?>/user/main">
-                            <i class="fa-solid fa-users me-1"></i> Usuarios
-                        </a>
-                    </li>
-                <?php } ?>
+                <li class="nav-item">
+                    <a class="nav-link" href="<?= $base ?>/categorias/main">
+                        <i class="fa-solid fa-tags me-1"></i> Categorías
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="<?= $base ?>/prestamos/main">
+                        <i class="fa-solid fa-clipboard-list me-1"></i> Préstamos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="<?= $base ?>/multas/main">
+                        <i class="fa-solid fa-file-invoice-dollar me-1"></i> Multas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="<?= $base ?>/user/main">
+                        <i class="fa-solid fa-users me-1"></i> Usuarios
+                    </a>
+                </li>
             </ul>
         </div>
     </div>

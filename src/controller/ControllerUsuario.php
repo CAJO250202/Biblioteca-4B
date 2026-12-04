@@ -79,6 +79,43 @@ class ControllerUsuario extends Controller {
         require_once("./view/usuario/datosUsuarioView.php");
     }
 
+    public function register(): void {
+        $base = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/');
+        if (isset($_SESSION["login"]) && $_SESSION["login"] === 1) {
+            header("Location: " . $base . "/");
+            exit;
+        }
+
+        $objUser = new Usuario();
+        $errors = [];
+
+        try {
+            if (!empty($_POST)) {
+                $objUser->setId(0);
+                $objUser->setName(trim($_POST["name"] ?? ""));
+                $objUser->setPhone(trim($_POST["phone"] ?? ""));
+                $objUser->setEmail(trim($_POST["email"] ?? ""));
+                $objUser->setRole("Bibliotecario");
+
+                $rawPassword = $_POST["password"] ?? "";
+                if (strlen($rawPassword) < 6) {
+                    throw new Exception("La contraseña debe tener al menos 6 caracteres.");
+                }
+                if ($this->getRepository()->getByEmailOrName($objUser->getEmail()) !== null) {
+                    throw new Exception("Ya existe una cuenta registrada con ese correo.");
+                }
+                $objUser->setPassword(password_hash($rawPassword, PASSWORD_DEFAULT));
+
+                $this->save($objUser);
+                header("Location: " . $base . "/user/login?registered=1");
+                exit;
+            }
+        } catch (Exception $ex) {
+            $errors[] = $ex->getMessage();
+        }
+        require_once("./view/usuario/registerUsuarioView.php");
+    }
+
     public function edit(): void {
         $this->requireAuth();
         $titleDlg = "Editar Usuario";
