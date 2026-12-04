@@ -16,18 +16,13 @@ class MyConnection {
         return self::$instance;
     }
 
-    private function __construct(
-        string $host = "localhost",
-        string $user = "root",
-        string $password = "",
-        string $database = "biblioteca_db",
-        int $port = 3306
-    ) {
-        $this->host = $host;
-        $this->user = $user;
-        $this->password = $password;
-        $this->database = $database;
-        $this->port = $port;
+    private function __construct() {
+
+        $this->host = getenv("DB_HOST") ?: "localhost";
+        $this->user = getenv("DB_USER") ?: "root";
+        $this->password = getenv("DB_PASS") !== false ? getenv("DB_PASS") : "";
+        $this->database = getenv("DB_NAME") ?: "biblioteca_db";
+        $this->port = (int)(getenv("DB_PORT") ?: 3306);
     }
 
     public function connect(): PDO {
